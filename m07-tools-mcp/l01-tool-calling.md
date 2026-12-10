@@ -143,7 +143,7 @@ Ergebnis für die Kestrel-Missions-Toolchain:
 
 | Symptom | Ursache | Lösung |
 | --- | --- | --- |
-| `ModuleNotFoundError: No module named 'ask'` (oder `checks`, `pipeline`) | Stand aus Modul 6 fehlt im Arbeitsordner | `cp -r ../examples/m06-llmops/. .` und `python ingest.py` |
+| `ModuleNotFoundError: No module named 'ask'` (oder `checks`, `pipeline`) | Stand aus Modul 6 fehlt im Arbeitsordner | `cp -r ../examples/m06-llmops/. .` und `python ingest.py` (ohne Key: `LLM_MODE=replay python ingest.py`) |
 | Zeile `agentisch` zeigt `Werkzeuge: keine` und eine Antwort ohne Flugzeit | Schleife gibt noch den Platzhalter statt des Ergebnisses zurück | `TODO(Aufgabe 2)` in `agent_loop.py` ausfüllen |
 | `KeyError` bei `FUNCTIONS[call.function.name]` | Modell hat einen Werkzeugnamen erfunden | Name vor dem Aufruf prüfen und eine Fehlermeldung als Nachricht mit Rolle `tool` zurückgeben |
 | `json.decoder.JSONDecodeError` bei `json.loads(call.function.arguments)` | kleines Modell liefert kaputte Argumente | stärkeres Modell (Endpunkt `cloud`) oder Fehler abfangen und zurückmelden |

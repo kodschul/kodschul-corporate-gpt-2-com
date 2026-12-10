@@ -82,6 +82,7 @@ _Quelle: Zheng et al., „Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
 
 | Symptom | Ursache | Lösung |
 | --- | --- | --- |
+| Prüfer übersieht Werte außerhalb der Grenzen, kein Fehler | String mit `{RULES}` ohne `f` davor: das Modell bekommt die Grenzwerte nicht | `f"… ({RULES}). "` schreiben; im Replay fällt das nicht auf |
 | Spalte „lokal" läuft sehr lange oder bricht ab | Ollama läuft nicht oder `gemma3:1b` fehlt | `ollama list` prüfen; sonst `LLM_MODE=replay python judge.py` |
 | `SyntaxError` oder `KeyError` in `JUDGE` | geschweifte Klammern im JSON-Beispiel in einen f-String geraten | Kriterien als eigenen String vor das JSON-Beispiel setzen (siehe Lösung Aufgabe 1) |
 | Cloud-Spalte bleibt komplett ✗ | Aufgabe 2 nicht umgesetzt, Wert steht noch auf `False` | `judge(JUDGE, content, "cloud")["urteil"] == "fehler"` eintragen |
@@ -151,7 +152,7 @@ Laufzeit: Der lokale Prüfer braucht auf einem Rechner ohne Grafikkarte etwa 6�
 
 #### Aufgabe 1: Kriterien im Prüfer-Prompt
 
-Ergänze in `judge.py` an der Stelle `TODO(Aufgabe 1)` die Kriterien im Prüfer-Prompt `JUDGE`: Widerspruch zwischen Text und Zahl, fehlende Angabe, falsche Einheit, Wert außerhalb der Grenzen (`{RULES}` enthält die Grenzen aus `limits.yaml`). Ersetze dazu die Zeile `"Anfrage passen. "` durch zwei Strings (2 Zeilen).
+Ergänze in `judge.py` an der Stelle `TODO(Aufgabe 1)` die Kriterien im Prüfer-Prompt `JUDGE`: Widerspruch zwischen Text und Zahl, fehlende Angabe, falsche Einheit, Wert außerhalb der Grenzen (`{RULES}` enthält die Grenzen aus `limits.yaml`). Ersetze dazu die Zeile `"Anfrage passen. "` durch zwei Strings (2 Zeilen). Der String mit `{RULES}` braucht ein `f` davor (`f"… Grenzen ({RULES}). "`), sonst steht im Prompt wörtlich `{RULES}` statt der Grenzwerte.
 
 #### Aufgabe 2: Cloud-Spalte
 
