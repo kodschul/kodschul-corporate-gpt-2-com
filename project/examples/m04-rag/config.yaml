@@ -1,0 +1,12 @@
+# Konfiguration des Arbeitsordners. Adressen, Modellnamen und Key stehen in ../.env.
+endpoint: cloud          # Arbeitsmodell: local | cloud | cloud_small (Lab 1.1, 5.4)
+temperature: 0.2         # Lab 1.1
+system_prompt: >-
+  Du bist KestrelGPT, der Assistent für die technische Dokumentation der
+  Vermessungsdrohne KX-4. Antworte kurz und sachlich auf Deutsch.
+
+# RAG (ab Lab 4.1)
+folders: [docs]          # Doku-Ordner relativ zum Projektordner (Lab 6.3 ergänzt data/doku-update)
+chunk_tokens: 400        # höchstens so viele Tokens je Abschnitt (Embedding-Modell: max. 512)
+top_k: 4                 # so viele Abschnitte gehen als Quellen an das Modell
+prompt_file: prompt.md   # Systemprompt von KestrelGPT (ab Lab 4.3)

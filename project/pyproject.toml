@@ -1,0 +1,15 @@
+[project]
+name = "kestrel"
+version = "1.0.0"
+description = "Hilfspaket des Kurses Corporate GPT (KestrelGPT): Einstellungen, Modellzugang, Doku-Loader, Replay-Modus"
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["kestrel", "kestrel.replay"]
+
+[tool.setuptools.package-data]
+"kestrel.replay" = ["*.json"]

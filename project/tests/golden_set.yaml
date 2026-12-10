@@ -1,0 +1,40 @@
+# Golden Set von KestrelGPT (Lab 5.4): 14 Fälle mit erwarteten Ergebnissen.
+# doku:       Frage -> alle stichworte müssen in der Antwort stehen; eine der quellen (doc_id) muss gefunden werden;
+#             gesucht wird in Dokumenten bis Datenklasse "intern" (Cloud), außer datenklasse ist angegeben
+# extraktion: Anfrage -> erwartete Parameter (exakt)
+# Werte entsprechen docs/kx4-grenzwerte.md, data/limits.yaml und data/missions.yaml.
+
+cases:
+  - {id: D1, typ: doku, frage: "Wie hoch ist die maximale Startmasse der KX-4?", stichworte: ["6,5 kg"], quellen: [kx4-handbuch, kx4-grenzwerte, kx4-produktblatt]}
+  - {id: D2, typ: doku, frage: "Bis zu welcher Windgeschwindigkeit darf die KX-4 eingesetzt werden?", stichworte: ["12 m/s"], quellen: [kx4-handbuch, kx4-grenzwerte, kx4-produktblatt]}
+  - {id: D3, typ: doku, frage: "Was muss unter 0 °C vor dem Start mit dem Akku passieren?", stichworte: ["vorwärm"], quellen: [kx4-handbuch]}
+  - {id: D4, typ: doku, frage: "Nach wie vielen Ladezyklen wird der Akku KX-B360 ersetzt?", stichworte: ["300"], quellen: [kx4-handbuch]}
+  - {id: D5, typ: doku, frage: "Was passiert bei Verbindungsverlust?", stichworte: ["60 m"], quellen: [kx4-handbuch]}
+  - {id: D6, typ: doku, frage: "Welcher Motor der KX4-0123 wurde im Juni 2026 getauscht?", stichworte: ["Motor 3"], quellen: [wartungsbericht-2026-06], datenklasse: vertraulich}
+  - {id: D7, typ: doku, frage: "Was kostet eine KX-4 in der Anschaffung?", stichworte: ["Steht nicht in der Doku"]}
+  - {id: D8, typ: doku, frage: "Wie hoch ist die Versicherungsprämie für eine KX-4?", stichworte: ["Steht nicht in der Doku"]}
+
+  - id: E1
+    typ: extraktion
+    anfrage: "Vermessungsflug über dem Baufeld Nord: Startmasse 5,8 kg, Strecke 12 km, Flughöhe 80 m, Wind 6 m/s, 14 °C, Akku 100 %."
+    erwartet: {takeoff_mass_kg: 5.8, route_length_km: 12, altitude_m: 80, wind_ms: 6, temperature_c: 14, battery_soc_pct: 100, cruise_speed_ms: 12}
+  - id: E2
+    typ: extraktion
+    anfrage: "Morgen früh bei leichtem Frost (-6 °C) wollen wir die Brücke abfliegen, gut 7 km, nicht höher als 50 m. Die Drohne wiegt mit Kamera 5,1 kg, Wind soll schwach sein, ca. 3 m/s, Akku 100 % geladen."
+    erwartet: {takeoff_mass_kg: 5.1, route_length_km: 7, altitude_m: 50, wind_ms: 3, temperature_c: -6, battery_soc_pct: 100, cruise_speed_ms: 12}
+  - id: E3
+    typ: extraktion
+    anfrage: "Dachinspektion Lagerhalle: Startmasse 4,6 kg, Strecke 2 km, Flughöhe 30 m, Wind 5 m/s, 7 °C, Akku 80 %."
+    erwartet: {takeoff_mass_kg: 4.6, route_length_km: 2, altitude_m: 30, wind_ms: 5, temperature_c: 7, battery_soc_pct: 80, cruise_speed_ms: 12}
+  - id: E4
+    typ: extraktion
+    anfrage: "Auftrag Deich Süd: SM 5,4 | RL 8 | FH 100 | WG 4 | TA 9 | SOC 90"
+    erwartet: {takeoff_mass_kg: 5.4, route_length_km: 8, altitude_m: 100, wind_ms: 4, temperature_c: 9, battery_soc_pct: 90, cruise_speed_ms: 12}
+  - id: E5
+    typ: extraktion
+    anfrage: "Auftrag Trasse 7: SM 6,1 | RL 18 | FH 90 | WG 7 | TA -3 | SOC 100 | VR 14"
+    erwartet: {takeoff_mass_kg: 6.1, route_length_km: 18, altitude_m: 90, wind_ms: 7, temperature_c: -3, battery_soc_pct: 100, cruise_speed_ms: 14}
+  - id: E6
+    typ: extraktion
+    anfrage: "Kurzauftrag Hof: SM 4,2 | RL 5 | FH 60 | WG 2 | TA 21 | SOC 75"
+    erwartet: {takeoff_mass_kg: 4.2, route_length_km: 5, altitude_m: 60, wind_ms: 2, temperature_c: 21, battery_soc_pct: 75, cruise_speed_ms: 12}

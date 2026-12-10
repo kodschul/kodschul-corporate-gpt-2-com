@@ -1,0 +1,17 @@
+# Tool-Limits der Missions-Toolchain für die KX-4.
+# Quelle: docs/kx4-grenzwerte.md (Betriebshandbuch Version 2.0, Kapitel 3).
+# Ein Test (tests/test_project.py) prüft, dass beide Dateien dieselben Werte enthalten.
+version: "2.0"
+
+params:
+  takeoff_mass_kg: {label: Startmasse, min: 3.8, max: 6.5, unit: kg}
+  route_length_km: {label: Streckenlänge, min: 0.5, max: 30, unit: km}
+  altitude_m: {label: Flughöhe über Grund, min: 10, max: 120, unit: m}
+  wind_ms: {label: Windgeschwindigkeit, min: 0, max: 12, unit: m/s}
+  temperature_c: {label: Außentemperatur, min: -10, max: 40, unit: °C}
+  battery_soc_pct: {label: Ladestand beim Start, min: 30, max: 100, unit: "%"}
+  cruise_speed_ms: {label: Reisegeschwindigkeit, min: 6, max: 16, unit: m/s, default: 12}
+
+plausibility:
+  max_wind_to_speed_ratio: 0.75   # Wind muss unter 75 % der Reisegeschwindigkeit liegen
+  reserve_wh: 72                  # Pflichtreserve bei der Landung

@@ -1,0 +1,22 @@
+# Umgebung und Geheimnisse
+.venv/
+.env
+!.env.example
+# Erzeugte Dateien
+__pycache__/
+*.pyc
+.pytest_cache/
+chroma/
+mlruns/
+mlflow.db
+*.db
+logs/
+attention.png
+*.egg-info/
+# Fine-Tuning (Trainer): Gewichte nicht versionieren
+finetune/output/
+# Arbeitsordner: Inhalt gehört den Teilnehmenden
+playground/*
+!playground/README.md
+!playground/pytest.ini
+.DS_Store

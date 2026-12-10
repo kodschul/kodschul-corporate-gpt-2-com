@@ -1,0 +1,7 @@
+id,takeoff_mass_kg,route_length_km,wind_ms,cruise_speed_ms,expected_energy_wh,hinweis
+R1,5.0,10,0,12,143.8,Rechenbeispiel aus simtool-doku.md
+R2,5.8,12,6,12,243.7,Standardmission N1
+R3,6.5,20,12,12,656.9,Grenzfall maximale Masse und maximaler Wind
+R4,3.8,15,0,12,142.9,Grenzfall Leermasse ohne Wind
+R5,4.5,8,5,10,130.0,andere Reisegeschwindigkeit
+R6,5.0,0,0,12,4.0,Grenzfall Strecke 0 km (nur Start und Landung)

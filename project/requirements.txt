@@ -1,0 +1,18 @@
+# KestrelGPT – Pakete für alle Labs (mit uv aufgelöst und getestet: Python 3.12, macOS arm64, 10.12.2026)
+# Installation im Projektordner:  pip install -r requirements.txt && pip install -e .
+openai==3.66.0          # Client für jede OpenAI-kompatible API (Ollama, OpenRouter)
+python-dotenv==1.2.4    # .env laden
+pyyaml==6.0.4           # config.yaml und Daten
+pydantic==2.14.4        # Prüfschichten (Lab 5.2)
+httpx==0.29.0           # HTTP (check_env.py, Lab 6.3)
+tokenizers==0.23.3      # Tokenizer vergleichen (Lab 1.2)
+numpy==2.5.5
+matplotlib==3.11.2      # Attention-Heatmap (Lab 1.3)
+chromadb==1.5.9         # Vektor-Datenbank (Lab 4.1)
+mlflow==3.18.1          # Experiment-Tracking (Lab 6.1)
+fastapi==0.166.0        # Service (Lab 6.2)
+uvicorn[standard]==0.56.0
+mcp==2.3.0              # MCP-Server (Lab 7.2), Klasse MCPServer (früher FastMCP)
+pytest==9.2.0
+jsonschema==4.26.0      # Test der opencode.json gegen das offizielle Schema
+# Lab 1.3 (GPT-2 auf CPU) braucht zusätzlich torch und transformers: siehe requirements-finetune.txt

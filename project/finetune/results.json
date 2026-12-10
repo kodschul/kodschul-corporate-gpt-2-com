@@ -1,0 +1,8 @@
+{
+ "name": "Fine-Tune gemma3:270m + LoRA",
+ "basis": "unsloth/gemma-3-270m-it",
+ "geraet": "mps",
+ "datum": "2026-12-10",
+ "parameter_exakt": 0.83,
+ "sekunden_je_anfrage": 2.7
+}

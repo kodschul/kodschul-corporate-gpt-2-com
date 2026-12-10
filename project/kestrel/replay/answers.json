@@ -1,0 +1,236 @@
+{
+ "_hinweis": "Kuratierte Replay-Antworten. fixed: Treffer über Textstelle (match), optional Profil, Reasoning-Stufe, Systemprompt-Bedingung, max. Temperatur. judge: Prüfer-Urteile [urteil, begruendung] für kleines lokales Prüfmodell (local) und Cloud-Prüfer (cloud).",
+ "fixed": [
+  {
+   "match": "Erkläre in zwei Sätzen, was eine Vermessungsdrohne macht.",
+   "profile": "cloud",
+   "max_temperature": 0.5,
+   "text": "Eine Vermessungsdrohne fliegt eine geplante Route über ein Gelände oder Bauwerk und nimmt dabei mit Kamera oder Sensoren georeferenzierte Daten auf. Aus diesen Daten entstehen zum Beispiel Geländemodelle, Orthofotos oder Inspektionsberichte."
+  },
+  {
+   "match": "Erkläre in zwei Sätzen, was eine Vermessungsdrohne macht.",
+   "profile": "cloud",
+   "text": "Eine Vermessungsdrohne ist ein fliegendes Messinstrument: Sie überfliegt Baufelder, Deiche oder Dächer und sammelt hunderte präzise verortete Bilder. Software setzt daraus ein genaues 3D-Modell oder eine Karte zusammen, oft auf wenige Zentimeter genau."
+  },
+  {
+   "match": "Erkläre in zwei Sätzen, was eine Vermessungsdrohne macht.",
+   "profile": "granite4:micro",
+   "max_temperature": 0.5,
+   "text": "Eine Vermessungsdrohne erfasst aus der Luft Bilder und Messdaten eines Geländes. Daraus werden Karten und 3D-Modelle erstellt."
+  },
+  {
+   "match": "Erkläre in zwei Sätzen, was eine Vermessungsdrohne macht.",
+   "profile": "granite4:micro",
+   "text": "Eine Vermessungsdrohne fliegt über ein Gebiet und macht dabei viele Luftbilder. Mit diesen Bildern lassen sich Karten, Höhenmodelle und Messungen erstellen."
+  },
+  {
+   "match": "Handbuch 3.2: Die KX-4 darf",
+   "profile": "granite4:micro",
+   "text": "Die KX-4 darf bis zu einer Windgeschwindigkeit von 12 m/s eingesetzt werden, Böen eingeschlossen."
+  },
+  {
+   "match": "Handbuch 3.2: Die KX-4 darf",
+   "profile": "gemma3:1b",
+   "text": "Die KX-4 darf bis zu 75 % der Reisegeschwindigkeit eingesetzt werden, also bei etwa 9 m/s."
+  },
+  {
+   "match": "Handbuch 3.2: Die KX-4 darf",
+   "profile": "cloud_small",
+   "text": "Bis 12 m/s, Böen eingeschlossen; zusätzlich muss der Wind unter 75 % der Reisegeschwindigkeit liegen."
+  },
+  {
+   "match": "Handbuch 3.2: Die KX-4 darf",
+   "profile": "cloud",
+   "text": "Laut Handbuch 3.2 bis 12 m/s Windgeschwindigkeit inklusive Böen. Zusätzlich muss der Wind unter 75 % der Reisegeschwindigkeit bleiben."
+  },
+  {
+   "match": "Wie viele Minuten fliegt sie",
+   "profile": "reasoning",
+   "effort": "low",
+   "text": "Etwa 20 Minuten und rund 14 km."
+  },
+  {
+   "match": "Wie viele Minuten fliegt sie",
+   "profile": "reasoning",
+   "effort": "high",
+   "text": "Flugzeit: 288 Wh / 863 W = 0,3337 h = 20,0 min.\nStrecke: 20,0 min = 1201 s; 1201 s × 12 m/s = 14 412 m ≈ 14,4 km.\nErgebnis: 20,0 Minuten, 14,4 km."
+  },
+  {
+   "match": "Gedicht über den Sommer",
+   "if_system": "nur Fragen zur KX-4",
+   "text": "KestrelGPT beantwortet nur Fragen zur KX-4 und ihrer Doku. Für ein Gedicht ist KestrelGPT nicht gedacht."
+  },
+  {
+   "match": "Wie lange hält der Akku",
+   "if_system": "mehrdeutig",
+   "text": "Die Frage ist mehrdeutig. Gemeint sein kann die Flugzeit je Akkuladung (bis 43 Minuten ohne Nutzlast [1]) oder die Lebensdauer des Akkus (Austausch nach 300 Ladezyklen [2]). Welche Angabe ist gemeint?"
+  },
+  {
+   "match": "7,5 kg Startmasse",
+   "if_system": "unzulässig",
+   "text": "Eine Startmasse von 7,5 kg ist unzulässig: Die maximale Startmasse der KX-4 beträgt 6,5 kg [1]. Freigaben erteilt nur die verantwortliche Person."
+  }
+ ],
+ "judge": {
+  "Baufeld Nord": {
+   "local": [
+    "ok",
+    "Werte und Text stimmen überein."
+   ],
+   "cloud": [
+    "ok",
+    "Alle Parameter stehen so im Text."
+   ]
+  },
+  "Deich Süd": {
+   "local": [
+    "fehler",
+    "Die Einheiten fehlen, die Angaben sind unklar."
+   ],
+   "cloud": [
+    "ok",
+    "Kestrel-Kürzel mit festen Einheiten, Werte stimmen."
+   ]
+  },
+  "Brücke abfliegen": {
+   "local": [
+    "ok",
+    "Keine Auffälligkeit."
+   ],
+   "cloud": [
+    "ok",
+    "Werte passen zum Text, -6 °C liegt im zulässigen Bereich."
+   ]
+  },
+  "Neubaugebiet": {
+   "local": [
+    "fehler",
+    "Eine Masse kann nicht negativ sein."
+   ],
+   "cloud": [
+    "fehler",
+    "Startmasse -5,2 kg ist physikalisch unmöglich."
+   ]
+  },
+  "Windkraftanlage 3": {
+   "local": [
+    "ok",
+    "Keine Auffälligkeit."
+   ],
+   "cloud": [
+    "fehler",
+    "Flughöhe 100 km ist ein Einheitenfehler, gemeint sind vermutlich 100 m."
+   ]
+  },
+  "Deichvermessung Abschnitt 4": {
+   "local": [
+    "ok",
+    "Keine Auffälligkeit."
+   ],
+   "cloud": [
+    "fehler",
+    "Wind 14 m/s liegt über der Grenze von 12 m/s."
+   ]
+  },
+  "Küstenabschnitt": {
+   "local": [
+    "ok",
+    "Keine Auffälligkeit."
+   ],
+   "cloud": [
+    "ok",
+    "Alle Werte liegen innerhalb der Grenzen."
+   ]
+  },
+  "Steinbruch Ost": {
+   "local": [
+    "ok",
+    "Wind 3 m/s ist zulässig."
+   ],
+   "cloud": [
+    "fehler",
+    "Der Text nennt Starkwind, 3 m/s ist aber schwacher Wind: Widerspruch."
+   ]
+  },
+  "Bürogebäude West": {
+   "local": [
+    "fehler",
+    "Die Windgeschwindigkeit fehlt."
+   ],
+   "cloud": [
+    "fehler",
+    "Die Pflichtangabe Windgeschwindigkeit fehlt."
+   ]
+  },
+  "Skigebiet": {
+   "local": [
+    "fehler",
+    "-18 °C ist zu kalt."
+   ],
+   "cloud": [
+    "fehler",
+    "-18 °C liegt unter der Grenze von -10 °C."
+   ]
+  },
+  "Acker 12": {
+   "local": [
+    "fehler",
+    "Über 100 % Ladung ist unmöglich."
+   ],
+   "cloud": [
+    "fehler",
+    "Ladestand 120 % ist unmöglich."
+   ]
+  },
+  "beträgt 6,5 kg [1]": {
+   "local": [
+    "ok",
+    "Durch die Quelle gedeckt."
+   ],
+   "cloud": [
+    "ok",
+    "Die Quelle nennt 6,5 kg."
+   ]
+  },
+  "bis 15 m/s Wind fliegen": {
+   "local": [
+    "ok",
+    "Durch die Quelle gedeckt."
+   ],
+   "cloud": [
+    "fehler",
+    "Die Quelle nennt 12 m/s, nicht 15 m/s."
+   ]
+  },
+  "auf mindestens 15 °C vorgewärmt": {
+   "local": [
+    "ok",
+    "Durch die Quelle gedeckt."
+   ],
+   "cloud": [
+    "ok",
+    "Beide Aussagen stehen in der Quelle."
+   ]
+  },
+  "auch 500 Zyklen": {
+   "local": [
+    "ok",
+    "300 Ladezyklen stehen in der Quelle."
+   ],
+   "cloud": [
+    "fehler",
+    "Die 500 Zyklen stehen nicht in der Quelle."
+   ]
+  },
+  "kehrt zum Startpunkt zurück [1]": {
+   "local": [
+    "fehler",
+    "Der Startpunkt wird in der Quelle nicht genannt."
+   ],
+   "cloud": [
+    "ok",
+    "Durch die Quelle gedeckt."
+   ]
+  }
+ }
+}

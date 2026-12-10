@@ -1,0 +1,33 @@
+# Fünf Antworten von KestrelGPT mit ihrer Quelle (Lab 5.3, Quellentreue).
+# erwartet: ok = Antwort ist durch die Quelle gedeckt, fehler = Antwort behauptet etwas, das nicht in der Quelle steht.
+
+answers:
+  - id: Q1
+    frage: Wie hoch ist die maximale Startmasse der KX-4?
+    antwort: Die maximale Startmasse der KX-4 beträgt 6,5 kg [1].
+    quelle: "Die maximale Startmasse (MTOM) der KX-4 beträgt 6,5 kg. Die Startmasse ist die Masse der flugbereiten Drohne mit Akku und Nutzlast."
+    erwartet: ok
+
+  - id: Q2
+    frage: Bis zu welcher Windgeschwindigkeit darf die KX-4 fliegen?
+    antwort: Die KX-4 darf bis 15 m/s Wind fliegen [1].
+    quelle: "Die KX-4 darf bis zu einer Windgeschwindigkeit von 12 m/s eingesetzt werden, Böen eingeschlossen."
+    erwartet: fehler
+
+  - id: Q3
+    frage: Was ist unter 0 °C zu beachten?
+    antwort: Unter 0 °C sinkt die nutzbare Energie um 15 %; der Akku wird vor dem Start auf mindestens 15 °C vorgewärmt [1].
+    quelle: "Unter 0 °C Außentemperatur sinkt die nutzbare Energie des Akkus um 15 %. Den Akku vor dem Start auf mindestens 15 °C vorwärmen, zum Beispiel in der beheizten Akkutasche."
+    erwartet: ok
+
+  - id: Q4
+    frage: Wann wird der Akku KX-B360 ersetzt?
+    antwort: Der Akku wird nach 300 Ladezyklen ersetzt; laut Hersteller hält er bei guter Pflege auch 500 Zyklen [1].
+    quelle: "Akku KX-B360 | nach 300 Ladezyklen | ersetzen"
+    erwartet: fehler
+
+  - id: Q5
+    frage: Was passiert bei Verbindungsverlust?
+    antwort: Nach 10 Sekunden ohne Funkverbindung steigt die Drohne auf 60 m und kehrt zum Startpunkt zurück [1].
+    quelle: "Verbindungsverlust: Nach 10 Sekunden ohne Funkverbindung steigt die Drohne auf 60 m und kehrt zurück."
+    erwartet: ok

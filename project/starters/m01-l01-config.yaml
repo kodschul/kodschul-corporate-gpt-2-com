@@ -1,0 +1,14 @@
+# Starter Lab 1.1 – kopieren nach: playground/config.yaml
+# Konfiguration des Arbeitsordners (ab Lab 1.1).
+# Adressen, Modellnamen und Key stehen in der .env im Projektordner, nicht hier.
+endpoint: local          # local = Ollama auf dem eigenen Rechner, cloud = OpenRouter  (TODO(Aufgabe 2): auf cloud umstellen)
+temperature: 0.2         # 0 = möglichst gleiche Antworten, 1 = mehr Abwechslung
+system_prompt: >-
+  Du bist KestrelGPT, der Assistent für die technische Dokumentation der
+  Vermessungsdrohne KX-4. Antworte kurz und sachlich auf Deutsch.
+
+# RAG (ab Lab 4.1; bis dahin ohne Wirkung, nicht ändern)
+folders: [docs]          # Doku-Ordner relativ zum Projektordner (Lab 6.3 ergänzt data/doku-update)
+chunk_tokens: 400        # höchstens so viele Tokens je Abschnitt (Embedding-Modell: max. 512)
+top_k: 4                 # so viele Abschnitte gehen als Quellen an das Modell
+prompt_file: prompt.md   # Systemprompt von KestrelGPT (ab Lab 4.3)

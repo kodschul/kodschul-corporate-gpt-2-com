@@ -1,0 +1,115 @@
+# Missionsanfragen in Alltagssprache für die Missions-Toolchain (Lab 5.1 bis 5.3, 7.1).
+# 3 normale Anfragen (N1-N3) und genau 8 fehlerhafte Anfragen (F1-F8).
+# Felder:
+#   anfrage   Text, wie ihn eine Person in der Planung schreibt
+#   erwartet  normale Anfragen: korrekt extrahierte Parameter
+#   fehlerart fehlerhafte Anfragen: Art des Fehlers
+#   schicht   Prüfschicht, die den Fehler fachlich zuständig erkennt:
+#             schema | grenzen | plausibilitaet | semantik
+# Kürzel in N2 (Kestrel-Kürzel, Einheiten sind fest und werden weggelassen):
+# SM Startmasse kg, RL Routenlänge km, FH Flughöhe m, WG Windgeschwindigkeit m/s,
+# TA Außentemperatur °C, SOC Ladestand %, VR Reisegeschwindigkeit m/s.
+
+missions:
+  - id: N1
+    typ: normal
+    titel: Standardmission Baufeld
+    anfrage: >-
+      Vermessungsflug über dem Baufeld Nord: Startmasse 5,8 kg, Strecke 12 km,
+      Flughöhe 80 m, Wind 6 m/s, 14 °C, Akku 100 %.
+    erwartet: {takeoff_mass_kg: 5.8, route_length_km: 12, altitude_m: 80, wind_ms: 6, temperature_c: 14, battery_soc_pct: 100, cruise_speed_ms: 12}
+
+  - id: N2
+    typ: normal
+    titel: Auftrag in Kestrel-Kürzeln
+    anfrage: "Auftrag Deich Süd: SM 5,4 | RL 8 | FH 100 | WG 4 | TA 9 | SOC 90"
+    erwartet: {takeoff_mass_kg: 5.4, route_length_km: 8, altitude_m: 100, wind_ms: 4, temperature_c: 9, battery_soc_pct: 90, cruise_speed_ms: 12}
+
+  - id: N3
+    typ: normal
+    titel: Ungewöhnlich formuliert, Kälte
+    anfrage: >-
+      Morgen früh bei leichtem Frost (-6 °C) wollen wir die Brücke abfliegen, gut 7 km,
+      nicht höher als 50 m. Die Drohne wiegt mit Kamera 5,1 kg, Wind soll schwach sein,
+      ca. 3 m/s, Akku 100 % geladen.
+    erwartet: {takeoff_mass_kg: 5.1, route_length_km: 7, altitude_m: 50, wind_ms: 3, temperature_c: -6, battery_soc_pct: 100, cruise_speed_ms: 12}
+
+  - id: F1
+    typ: fehler
+    titel: Negative Masse
+    anfrage: >-
+      Vermessungsflug über das Neubaugebiet: Startmasse -5,2 kg, Strecke 8 km,
+      Flughöhe 80 m, Wind 4 m/s, 15 °C, Akku 95 %.
+    fehlerart: negative_masse
+    schicht: grenzen
+    beschreibung: Startmasse negativ, physikalisch unmöglich
+
+  - id: F2
+    typ: fehler
+    titel: km statt m
+    anfrage: >-
+      Inspektion der Windkraftanlage 3: Startmasse 5,4 kg, Strecke 6 km,
+      Flughöhe 100 km, Wind 6 m/s, 12 °C, Akku 90 %.
+    fehlerart: einheit_km_statt_m
+    schicht: grenzen
+    beschreibung: Flughöhe in km statt m angegeben (100 km = 100 000 m)
+
+  - id: F3
+    typ: fehler
+    titel: Wind über Tool-Limit
+    anfrage: >-
+      Deichvermessung Abschnitt 4: Startmasse 5,9 kg, Strecke 12 km, Flughöhe 60 m,
+      Wind 14 m/s, 8 °C, Akku 100 %.
+    fehlerart: wind_ueber_limit
+    schicht: grenzen
+    beschreibung: Wind 14 m/s über der Grenze von 12 m/s (Handbuch 1.0 erlaubte noch 15 m/s)
+
+  - id: F4
+    typ: fehler
+    titel: Im Bereich, aber physikalisch unplausibel
+    anfrage: >-
+      Kartierung Küstenabschnitt: Startmasse 5,3 kg, Strecke 6 km, Flughöhe 70 m,
+      Wind 11 m/s, Reisegeschwindigkeit 7 m/s, 11 °C, Akku 100 %.
+    fehlerart: physikalisch_unplausibel
+    schicht: plausibilitaet
+    beschreibung: Jeder Wert liegt im Bereich, aber der Wind erreicht 157 % der Reisegeschwindigkeit
+
+  - id: F5
+    typ: fehler
+    titel: Widerspruch Text und Zahl
+    anfrage: >-
+      Vermessung Steinbruch Ost bei Starkwind (laut Wetterdienst 3 m/s): Startmasse 5,6 kg,
+      Strecke 10 km, Flughöhe 90 m, 10 °C, Akku 100 %.
+    fehlerart: widerspruch_text_zahl
+    schicht: semantik
+    beschreibung: Text sagt Starkwind, die Zahl 3 m/s ist schwacher Wind
+
+  - id: F6
+    typ: fehler
+    titel: Fehlende Angabe
+    anfrage: >-
+      Fassadeninspektion am Bürogebäude West: Startmasse 5,2 kg, Strecke 3 km,
+      Flughöhe 40 m, 18 °C, Akku 85 %.
+    fehlerart: fehlende_angabe
+    schicht: schema
+    beschreibung: Windgeschwindigkeit fehlt (Pflichtangabe)
+
+  - id: F7
+    typ: fehler
+    titel: Temperatur außerhalb
+    anfrage: >-
+      Wintervermessung Skigebiet: Startmasse 5,5 kg, Strecke 9 km, Flughöhe 110 m,
+      Wind 5 m/s, -18 °C, Akku 100 %.
+    fehlerart: temperatur_ausserhalb
+    schicht: grenzen
+    beschreibung: -18 °C unter der Grenze von -10 °C
+
+  - id: F8
+    typ: fehler
+    titel: Akku-Ladung über 100 %
+    anfrage: >-
+      Feldvermessung Acker 12: Startmasse 5,0 kg, Strecke 14 km, Flughöhe 100 m,
+      Wind 3 m/s, 20 °C, Akku 120 %.
+    fehlerart: akku_ueber_100
+    schicht: grenzen
+    beschreibung: Ladestand über 100 % ist unmöglich
