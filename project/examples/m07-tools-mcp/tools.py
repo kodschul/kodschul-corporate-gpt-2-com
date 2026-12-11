@@ -3,14 +3,21 @@
 Das Modell ruft nichts selbst auf: Es liefert Name und Argumente, unser Code führt aus und prüft.
 """
 
+from threading import Lock
+
 from ask import search
 from checks import limit_errors
 from simulate import simulate_range as simulate
 
 
+SEARCH_LOCK = Lock()  # Agenten rufen Werkzeuge auch gleichzeitig auf, Chroma braucht die Suchen nacheinander
+
+
 def search_docs(query: str) -> list[dict]:
     """Die 3 passendsten Abschnitte der Doku (nur Klassen oeffentlich und intern)."""
-    return [{"quelle": f"{h['doc_id']} v{h['version']}", "text": h["text"]} for h in search(query, 3, "latest", "intern")]
+    with SEARCH_LOCK:
+        hits = search(query, 3, "latest", "intern")
+    return [{"quelle": f"{h['doc_id']} v{h['version']}", "text": h["text"]} for h in hits]
 
 
 def check_limits(**params: float) -> list[str]:
@@ -20,7 +27,9 @@ def check_limits(**params: float) -> list[str]:
 
 def simulate_range(**params: float) -> dict:
     """Flugzeit und Reichweite berechnen (Simulationstool aus Lab 3.2)."""
-    return simulate(**params)
+    result = simulate(**params)
+    # Entscheidungen trifft der Code, nicht das Modell
+    return {**result, "reichweite_reicht": result["range_km"] >= params["route_length_km"], "kaelteregeln_gelten": params["temperature_c"] < 0}
 
 
 FUNCTIONS = {"search_docs": search_docs, "check_limits": check_limits, "simulate_range": simulate_range}

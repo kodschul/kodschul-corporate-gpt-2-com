@@ -48,7 +48,7 @@ if __name__ == "__main__":
         text, log, tokens, seconds = run_agent(missions[mid]["anfrage"])
         steps = ("extrahieren -> prüfen -> simulieren -> Bericht" if fixed["status"] == "ok"
                  else f"extrahieren -> prüfen -> abgelehnt ({fixed['errors'][0].split(':')[0]})")
-        agent_status = "ok" if text.startswith("Mission durchführbar") or "durchführbar" in text and "nicht" not in text else "abgelehnt"
+        agent_status = "ok" if "simulate_range" in log else "abgelehnt"  # erst nach bestandener Prüfung wird simuliert
         print(f"== {mid} ({missions[mid]['titel']}), erwartet: {goal}")
         print(f"   fest:      {fixed['status']:<9} {'richtig' if fixed['status'] == goal else 'FALSCH'} · {fixed_tokens} Tokens · "
               f"{fixed_seconds:.1f} s · Schritte: {steps}")

@@ -19,4 +19,6 @@ finetune/output/
 playground/*
 !playground/README.md
 !playground/pytest.ini
+/missions-check/
+/playground-tag1/
 .DS_Store

@@ -42,6 +42,8 @@ Alle Bilder der Handouts. Fremdbilder sind per URL eingebunden (geprüft mit HTT
 | skill-md (Lab 3.2) | Beispiel einer `SKILL.md` mit Frontmatter | https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills | https://assets.claude.com/10eadeae20d054c871c511c1b8529ad6d04860da.jpg | Anthropic (Herstellergrafik) | 10.12.2026 |
 | tdd-zyklus (Lab 3.2) | TDD-Kreislauf rot, grün, refaktorieren | https://commons.wikimedia.org/wiki/File:Tdd-abstract.png | https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tdd-abstract.png/960px-Tdd-abstract.png | Kristijan Kralj, CC0 | 10.12.2026 |
 | `m03/tdd-rot-gruen.png` (Lab 3.2) | `pytest` mit den Referenztests: 12 failed vor, 18 passed mit der Referenz-`simulate.py` (Agentenschritt nachgestellt) | eigene Aufnahme, Kestrel-Projekt | `m03/tdd-rot-gruen.png` | Nextise GmbH | 10.12.2026 |
+| m03/opencode-skill.png | opencode: aufgeklappter Aufruf des Skills `mini-spec` und Frage nach der Freigabe (Lab 3.3) | eigene Aufnahme, Kestrel-Projekt | `m03/opencode-skill.png` | Nextise GmbH | 10.12.2026 |
+| m03/opencode-agententeam.png | opencode: verfrühte Erfolgsmeldung des Hauptagenten und offene Rückfrage des `builder` (Lab 3.5) | eigene Aufnahme, Kestrel-Projekt | `m03/opencode-agententeam.png` | Nextise GmbH | 11.12.2026 |
 
 ## Modul 4 – RAG in Python von Grund auf
 

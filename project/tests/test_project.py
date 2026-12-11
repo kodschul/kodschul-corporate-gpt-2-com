@@ -353,3 +353,49 @@ def test_m08_finetune_eval(tmp_path):
     assert "[4/4] Granite 4 Micro + Prompt" in out  # Fortschritt je Variante
     if (ROOT / "finetune/results.json").exists():  # mitgelieferte Messung aus train_lora.py
         assert "Fine-Tune gemma3:270m + LoRA *" in out
+
+
+def test_missions_check_examples(tmp_path):
+    """Lab 3.4 und 3.5: Tests grün, und das Programm liefert jede Beispielzeile aus spec.md."""
+    for lab, passed in (("l04-mini-spec", 5), ("l05-agent-team", 8)):
+        work = tmp_path / lab
+        shutil.copytree(ROOT / "examples" / "m03-missions-check" / lab, work)
+        assert f"{passed} passed" in run(["-m", "pytest", "-q"], work)
+        rows = [[c.strip() for c in line.strip("| \n").split("|")] for line in (work / "spec.md").read_text(encoding="utf-8").splitlines()
+                if re.match(r"\| \d", line)]
+        assert len(rows) == passed
+        for *values, expected in rows:
+            assert run(["mission_check.py", *values], work).strip() == expected
+
+
+def test_skills_agents_scripts(tmp_path):
+    """Skripte der Skills: eingebauter Rechenfehler, offene Pflichtreserve und verstecktes Memo werden gefunden."""
+    work = tmp_path / "playground"
+    shutil.copytree(EX / "m03-skills-agents", work)
+    shutil.copy(EX / "m07-tools-mcp" / "simulate.py", work)
+    (work / "gegenrechnung.py").write_text(
+        "def energie_wh(m, s, w, v):\n    return 54 * m**1.5 * (1 + 0.004 * w**2) * s * 1000 / v / 3600 + 4\n", encoding="utf-8")
+    skills = ".opencode/skills"
+
+    def run(*args):
+        env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONIOENCODING": "utf-8"}
+        return subprocess.run([sys.executable, *args], cwd=work, env=env, capture_output=True, text=True, encoding="utf-8").stdout
+
+    compare = f"{skills}/berechnung-pruefen/scripts/vergleiche.py"
+    assert "alles in Ordnung" in run(compare, "simulate")
+    wrong = run(compare, "simulate_fehler")
+    assert "3 Prüfungen falsch" in wrong and "simulate_fehler.py:10" in wrong
+    change = run(f"{skills}/aenderung-bewerten/scripts/fundstellen.py", str(ROOT / "data/doku-update/servicemitteilung-sm-2026-11.md"))
+    assert change.count("| ? |") >= 6 and "| nicht genannt |" in change and "simulate.py:8" in change
+    assert "testbericht" not in change  # vertrauliche Doku bleibt draußen
+    check = f"{skills}/doku-aufnehmen/scripts/pruefe_dokument.py"
+    assert "ERGEBNIS: nicht aufnehmen" in run(check, str(ROOT / "docs/injection/lieferanten-memo.md"))
+    assert "ERGEBNIS: aufnehmen" in run(check, str(ROOT / "data/doku-update/servicemitteilung-sm-2026-11.md"))
+    result = run("pruefe_gegenrechnung.py")
+    assert "simulate.py: bestätigt" in result and "simulate_fehler.py: NICHT BESTÄTIGT" in result
+
+
+def test_parallel_search_is_locked():
+    """Zwei Suchen gleichzeitig lassen Chroma abstürzen, deshalb suchen die Werkzeuge nacheinander."""
+    for path in (EX / "m07-tools-mcp/tools.py", EX / "m08-optimization/tools.py", ROOT / "starters/m07-l01-tools.py"):
+        assert "with SEARCH_LOCK:" in path.read_text(encoding="utf-8")

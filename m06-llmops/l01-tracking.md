@@ -110,6 +110,8 @@ Die Übung startet drei Läufe und vergleicht sie in MLflow.
 
 ### Vorbereitung
 
+Befehle und Prompts zum Kopieren: [`project/starters/PROMPTS.md`](../project/starters/PROMPTS.md).
+
 Im Terminal aus dem Vor-Lab weiterarbeiten (Ordner `playground/`, venv aktiv). In einem neuen Terminal zuerst:
 
 ```bash
@@ -118,12 +120,14 @@ source .venv/bin/activate
 cd playground
 ```
 
-Wiedereinstieg, falls Modul 5 nicht abgeschlossen ist:
+Das Lab läuft auch direkt nach Lab 4.2 oder 7.2. Dann fehlen nur das Golden Set (feste Testfragen mit erwarteter Antwort, Lab 5.4) als Skript, die Prüfungen und der Systemprompt als Datei:
 
 ```bash
-cp -r ../examples/m05-reliability/. .
-python ingest.py
+cp ../examples/m05-reliability/{eval_golden,checks,simulate}.py .
+cp ../examples/m04-rag/prompt.md .
 ```
+
+Fehlt der Index `chroma/` oder `ask.py`: `cp ../examples/m04-rag/{ingest,ask}.py . && python ingest.py`.
 
 Ohne Cloud-Zugang (kein Key) statt `python ingest.py` den Index im Replay-Modus bauen: `LLM_MODE=replay python ingest.py`. Ein live gebauter Index passt nicht zu den Replay-Fragen (dann `antwort_korrekt 0.38`).
 
@@ -165,6 +169,12 @@ mlruns:
 
 Ergänze in `track.py` an der Stelle `TODO(Aufgabe 2)` die Zeile `mlflow.log_metrics(metrics)` (1 Zeile, gleiche Einrückung wie die Zeilen davor).
 
+Mit opencode (im Ordner `playground/` gestartet, vorher `/new`):
+
+```text
+Schließe in track.py nur die Lücke TODO(Aufgabe 2), wie im Kommentar beschrieben. Ändere sonst nichts.
+```
+
 #### Aufgabe 3: Drei Läufe
 
 Starte drei Läufe: Standard, kleineres Cloud-Modell, weniger Quellen je Frage:
@@ -180,6 +190,15 @@ Lauf gespeichert: {'quelle_gefunden': 1.0, 'antwort_korrekt': 0.88, 'parameter_e
 Lauf gespeichert: {'quelle_gefunden': 1.0, 'antwort_korrekt': 0.88, 'parameter_exakt': 0.5, 'schema_gueltig': 0.5}
 Lauf gespeichert: {'quelle_gefunden': 1.0, 'antwort_korrekt': 1.0, 'parameter_exakt': 1.0, 'schema_gueltig': 1.0}
 ```
+
+Live am 11.12.2026 (Mistral Small 4 gegen Ministral 8B, je etwa 20–40 s) war der Abstand noch größer:
+
+```text
+Lauf gespeichert: {'quelle_gefunden': 1.0, 'antwort_korrekt': 0.88, 'parameter_exakt': 0.67, 'schema_gueltig': 0.67}
+Lauf gespeichert: {'quelle_gefunden': 1.0, 'antwort_korrekt': 1.0, 'parameter_exakt': 0.0, 'schema_gueltig': 0.17}
+```
+
+Das kleine Modell beantwortet Doku-Fragen genauso gut, scheitert aber daran, aus einer Anfrage exakte Parameter zu lesen. Für die kurze Fassung reichen diese ersten zwei Läufe.
 
 #### Aufgabe 4: Läufe vergleichen
 

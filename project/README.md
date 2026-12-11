@@ -27,9 +27,10 @@ project/
 ├── data/          Grenzwerte, Missionen, Referenzwerte, Produkt-Tests, Angriffe, Anfrageverläufe, doku-update/
 ├── tests/         golden_set.yaml (Lab 5.4) und Projekt-Tests
 ├── finetune/      Datensatz und LoRA-Training (Lab 8.1, optional, braucht requirements-finetune.txt)
-├── starters/      Startdateien je Lab: mNN-lNN-<name>, Lücken als TODO(Aufgabe n)
-├── examples/      fertiger Stand des Arbeitsordners nach jedem Modul
+├── starters/      Startdateien je Lab: mNN-lNN-<name>, Lücken als TODO(Aufgabe n); PROMPTS.md mit allen Prompts
+├── examples/      fertiger Stand des Arbeitsordners nach jedem Modul; m03-skills-agents/ = Skills und Agenten für das Projekt
 ├── playground/    Arbeitsordner (startet leer)
+├── missions-check/ Arbeitsordner für Lab 3.3–3.5, entsteht in Lab 3.3
 ├── config.yaml    Standard-Konfiguration (wird genutzt, wenn im Arbeitsordner keine liegt)
 └── check_env.py   Setup-Check
 ```
@@ -45,6 +46,8 @@ project/
 
 ## Lab → Starter → Wiedereinstieg
 
+Prompts und Befehle für Lab 3.3–3.5, 4.1, 4.2, 7.2 und 6.1 in einem Stück: [`starters/PROMPTS.md`](starters/PROMPTS.md).
+
 Befehle im Ordner `playground/`. Starter-Pfade relativ zu `../starters/`, Beispiele relativ zu `../examples/`.
 
 | Lab | Starter (→ Zielname) | Starten | Wiedereinstieg vor dem Lab |
@@ -57,18 +60,22 @@ Befehle im Ordner `playground/`. Starter-Pfade relativ zu `../starters/`, Beispi
 | 2.3 | `m02-l03-DATA_POLICY.md`, `m02-l03-router.py`, `m02-l03-test_router.py` | `python router.py`, `pytest -q test_router.py` | – |
 | 3.1 | `m03-l01-opencode.json` → `opencode.json` (mit den fünf Lese-/deny-Regeln; Aufgabe 3 ergänzt die zwei `ask`-Regeln), `m03-l01-init.md` → `.opencode/commands/init.md` | `opencode` | `m02-models-security/` (ganzer Ordner) |
 | 3.2 | `m03-l02-test-writer-SKILL.md` → `.opencode/skills/test-writer/SKILL.md`, `m03-l02-reviewer.md` → `.opencode/agents/reviewer.md`, `m03-l02-simulate.py` → `simulate.py` | `opencode`, `pytest -q` | `m03-agentic-coding/AGENTS.md`, `opencode.json` |
+| 3.3 | Ordner `m03-missions-check/` → `../missions-check/` | `opencode --standalone` im Ordner `missions-check/` | – (eigenständig) |
+| 3.4 | `m03-l04-spec.md` → `spec.md` | `pytest -q`, `python mission_check.py 14 5.8` | `m03-missions-check/l03-own-skill/` (ganzer Ordner) |
+| 3.5 | Ordner `m03-agent-team/` in `missions-check/` hinein | `opencode --standalone`, `python mission_check.py 10 5.8 12` | `m03-missions-check/l04-mini-spec/` (ganzer Ordner) |
 | 4.1 | `m04-l01-ingest.py` | `python ingest.py` | `m03-agentic-coding/` (ganzer Ordner) |
 | 4.2 | `m04-l02-ask.py` | `python ask.py "Frage"` | `m04-rag/ingest.py`, dann `python ingest.py` |
+| 4.2 Anhang (optional) | – (fertig: `cp ../examples/m04-rag/ask_langchain.py .`) | `python ask_langchain.py "Frage"` | wie 4.2 |
 | 4.3 | `m04-l03-prompt.md` → `prompt.md`, `m04-l03-product_tests.py` | `python product_tests.py` | `m04-rag/ask.py` |
 | 5.1 | `m05-l01-pipeline.py` | `python pipeline.py` | `m04-rag/` (ganzer Ordner) |
 | 5.2 | `m05-l02-checks.py` | `python checks.py`, `python pipeline.py` | `m05-reliability/pipeline.py` |
 | 5.3 | `m05-l03-judge.py` | `python judge.py` (Kürzung: `python judge.py --nur cloud`) | `m05-reliability/checks.py` |
 | 5.4 | `m05-l04-eval_golden.py`, `m05-l04-test_golden.py`, `m05-l04-test_checks.py` | `python eval_golden.py`, `pytest -q` (ohne Key: zuerst `LLM_MODE=replay python ingest.py`, dann alles mit `LLM_MODE=replay`) | `m05-reliability/judge.py` |
-| 6.1 | `m06-l01-track.py` | `python track.py`, `mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001` | `m05-reliability/` (ganzer Ordner) |
+| 6.1 | `m06-l01-track.py` | `python track.py`, `mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001` | `m05-reliability/eval_golden.py`, `checks.py`, `simulate.py` und `m04-rag/prompt.md` |
 | 6.2 | `m06-l02-service.py`, `m06-l02-release.py`, `m06-l02-rollback.py`, `m06-l02-v1.yaml` → `releases/v1.yaml`, `m06-l02-v2.yaml` → `releases/v2.yaml` | `python service.py`, `python release.py v2`, `python rollback.py` | `m05-reliability/` (ganzer Ordner, das Gate braucht `eval_golden.py`, `checks.py`, `simulate.py`, `judge.py`), dann `python ingest.py` |
 | 6.3 | `m06-l03-traffic.py`, `m06-l03-report.py` | `python traffic.py week1`, `python report.py` | `m06-llmops/service.py`, `m06-llmops/release.py`, `m05-reliability/judge.py`, `m06-llmops/releases/` |
 | 7.1 | `m07-l01-tools.py`, `m07-l01-agent_loop.py` | `python agent_loop.py` | `m06-llmops/` (ganzer Ordner) |
-| 7.2 | `m07-l02-kestrel_mcp.py` | `npx -y @modelcontextprotocol/inspector@2.13.0 --cli python kestrel_mcp.py --method tools/list` (Node.js ab 22.19, venv aktiv) | `m07-tools-mcp/tools.py` |
+| 7.2 | `m07-l02-kestrel_mcp.py` | `npx -y @modelcontextprotocol/inspector@2.13.0 --cli python kestrel_mcp.py --method tools/list` (Node.js ab 22.19, venv aktiv) | `m07-tools-mcp/tools.py`, `checks.py`, `simulate.py` |
 | 8.1 | `m08-l01-finetune_eval.py` | `python finetune_eval.py` (auf CPU 8–15 min, ein Punkt je Fall) | `m07-tools-mcp/` (ganzer Ordner) |
 | 9.x | – (Plenum) | – | – |
 

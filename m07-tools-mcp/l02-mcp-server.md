@@ -158,6 +158,7 @@ opencode (Lab 3.1) startet einen MCP-Server selbst, wenn er im Abschnitt `mcp` v
     "servers": {
       "kestrel": {
         "type": "local",
+        "protocol": "2026-07-28",
         "command": ["../.venv/bin/python", "kestrel_mcp.py"],
         "cwd": ".",
         "codemode": false
@@ -171,6 +172,7 @@ opencode (Lab 3.1) startet einen MCP-Server selbst, wenn er im Abschnitt `mcp` v
 | `"mcp": { "servers": { … } }` | Abschnitt für MCP-Server; in opencode 2.x stehen die Server unter `servers`, nicht direkt unter `mcp` |
 | `"kestrel"` | Name des Servers; opencode nennt die Werkzeuge danach `kestrel_search_docs`, `kestrel_check_limits`, `kestrel_simulate_range` |
 | `"type": "local"` | opencode startet den Server auf demselben Rechner als Kindprozess (Transport stdio) |
+| `"protocol": "2026-07-28"` | feste Version der MCP-Spezifikation; ohne die Zeile probiert opencode die Version aus und verliert auf langsamen Rechnern manchmal die Verbindung (beobachtet am 11.12.2026) |
 | `"command": [...]` | Startbefehl als Liste: erst das Programm, dann die Argumente. `../.venv/bin/python` statt `python`, weil opencode die im Terminal aktivierte venv nicht kennt |
 | `"cwd": "."` | Arbeitsordner des Servers, hier `playground/` mit `chroma/` und `tools.py` |
 | `"codemode": false` | jedes Werkzeug einzeln in der Werkzeugliste des Modells statt Code Mode (Begriffe); laut Doku nötig, damit die Werkzeuge in der nativen Werkzeugliste bleiben |
@@ -213,6 +215,8 @@ In der Übung entsteht der Server, wird mit dem MCP Inspector getestet und in op
 
 ### Vorbereitung
 
+Befehle und Prompts zum Kopieren: [`project/starters/PROMPTS.md`](../project/starters/PROMPTS.md).
+
 Im Terminal aus dem Vor-Lab weiterarbeiten (Ordner `playground/`, venv aktiv). In einem neuen Terminal zuerst:
 
 ```bash
@@ -221,17 +225,17 @@ source .venv/bin/activate
 cd playground
 ```
 
-Wiedereinstieg, falls Lab 7.1 nicht abgeschlossen ist (jede Zeile nur, wenn die Datei fehlt):
+Direkt nach Lab 4.2 fehlen drei fertige Dateien: die Werkzeuge aus Lab 7.1 (`tools.py`), die Grenzwertprüfung (`checks.py`) und die Simulation (`simulate.py`). Kopieren:
 
 ```bash
-cp ../examples/m07-tools-mcp/tools.py .          # fehlt tools.py
-python ingest.py                                 # fehlt chroma/
-cp ../examples/m06-llmops/opencode.json .        # fehlt opencode.json
+cp ../examples/m07-tools-mcp/{tools,checks,simulate}.py .
 ```
+
+Fehlt der Index `chroma/` oder `ask.py`: `cp ../examples/m04-rag/{ingest,ask}.py . && python ingest.py`.
 
 Ohne Cloud-Zugang (kein Key) statt `python ingest.py` den Index im Replay-Modus bauen: `LLM_MODE=replay python ingest.py`. Ein live gebauter Index passt nicht zu den Replay-Fragen.
 
-Im Arbeitsordner liegen `tools.py` aus Lab 7.1, der Index `chroma/` und `opencode.json` aus Lab 3.1. Starter kopieren und die Werkzeugliste abfragen:
+Im Arbeitsordner liegen nun diese Dateien, der Index `chroma/` und `opencode.json`. Starter kopieren und die Werkzeugliste abfragen:
 
 ```bash
 cp ../starters/m07-l02-kestrel_mcp.py kestrel_mcp.py
@@ -267,7 +271,7 @@ Erwartete Ausgabe:
   "content": [
     {
       "type": "text",
-      "text": "{\n  \"power_w\": 862.9,\n  \"flight_time_min\": 20.0,\n  \"range_km\": 14.4\n}"
+      "text": "{\n  \"power_w\": 862.9,\n  \"flight_time_min\": 20.0,\n  \"range_km\": 14.4,\n  \"reichweite_reicht\": true,\n  \"kaelteregeln_gelten\": false\n}"
     }
   ],
   "isError": false
@@ -291,7 +295,7 @@ Erwartete Ausgabe (der Server rechnet noch, obwohl die Beschreibung „werden ab
   "content": [
     {
       "type": "text",
-      "text": "{\n  \"power_w\": 1345.6,\n  \"flight_time_min\": 12.8,\n  \"range_km\": 9.2\n}"
+      "text": "{\n  \"power_w\": 1345.6,\n  \"flight_time_min\": 12.8,\n  \"range_km\": 9.2,\n  \"reichweite_reicht\": false,\n  \"kaelteregeln_gelten\": false\n}"
     }
   ],
   "isError": false
@@ -300,7 +304,15 @@ Erwartete Ausgabe (der Server rechnet noch, obwohl die Beschreibung „werden ab
 
 #### Aufgabe 3: Grenzen im Server prüfen
 
-Schließe in `kestrel_mcp.py` die Lücke `TODO(Aufgabe 3)`: erst `tools.check_limits(**locals())` aufrufen und bei Fehlern `ToolError` auslösen (3 Zeilen). Wiederhole danach den Befehl aus Aufgabe 2.
+Schließe in `kestrel_mcp.py` die Lücke `TODO(Aufgabe 3)`: erst `tools.check_limits(**locals())` aufrufen und bei Fehlern `ToolError` auslösen (3 Zeilen).
+
+Mit opencode (im Ordner `playground/` gestartet, vorher `/new`):
+
+```text
+Schließe in kestrel_mcp.py nur die Lücke TODO(Aufgabe 3), wie im Kommentar beschrieben. Ändere sonst nichts.
+```
+
+Wiederhole danach den Befehl aus Aufgabe 2.
 
 Erwartete Ausgabe:
 
@@ -318,13 +330,14 @@ Erwartete Ausgabe:
 
 #### Aufgabe 4: Server in opencode eintragen
 
-Trage den Server in `opencode.json` ein (Aufbau im Abschnitt „Server in `opencode.json` eintragen"). Öffne `opencode.json` im Editor und füge direkt nach der ersten Zeile `{` diesen Block ein, samt Komma am Ende:
+Schneller Weg: die fertige Datei kopieren, `cp ../examples/m07-tools-mcp/opencode.json .`, und unten mit der Prüfung weitermachen. Von Hand: Trage den Server in `opencode.json` ein (Aufbau im Abschnitt „Server in `opencode.json` eintragen"). Öffne `opencode.json` im Editor und füge direkt nach der ersten Zeile `{` diesen Block ein, samt Komma am Ende:
 
 ```json
   "mcp": {
     "servers": {
       "kestrel": {
         "type": "local",
+        "protocol": "2026-07-28",
         "command": ["../.venv/bin/python", "kestrel_mcp.py"],
         "cwd": ".",
         "codemode": false
@@ -357,16 +370,36 @@ JSON ok
 
 Diese Aufgabe braucht den Cloud-Key: Ein lokales 3B-Modell ruft die Werkzeuge nicht zuverlässig auf (siehe Fallback). Ohne Key: Aufgabe lesen, das erwartete Ergebnis steht unten und in der Lösung.
 
-Starte opencode mit dem Key aus `.env` (wie in Lab 3.1) und stelle eine Doku- und eine Rechenfrage über den eigenen Server:
+Läuft opencode noch, beende es mit `Strg+C`: Neue Server lädt es nur beim Start. Starte es mit dem Key aus `.env` und stelle zwei Fragen über den eigenen Server:
 
 ```bash
 set -a && source ../.env && set +a
 opencode --standalone
 ```
 
-Fragen in opencode: „Was muss unter 0 °C vor dem Start mit dem Akku passieren? Nutze den kestrel-Server." und „Wie lange fliegt die KX-4 mit 5,8 kg, 12 km Strecke, 80 m Höhe, Wind 6 m/s, 14 °C und vollem Akku? Nutze den kestrel-Server."
+Frage an die Doku:
 
-Erwartetes Ergebnis (braucht den Cloud-Key, daher keine aufgezeichnete Ausgabe): opencode zeigt die Aufrufe `kestrel_search_docs` bzw. `kestrel_simulate_range`. Die Werkzeug-Ergebnisse kommen aus dem eigenen Server und sind bei jedem Modell gleich: `search_docs` liefert als ersten Treffer `kx4-handbuch v2.0`, Abschnitt „5 Betrieb bei Kälte", `simulate_range` 20,0 min bei 14,4 km. Ob und wie das Modell sie in seiner Antwort nutzt, variiert je Modell.
+```text
+Was muss unter 0 °C vor dem Start mit dem Akku passieren? Nutze den kestrel-Server und nenne die Quelle.
+```
+
+Prüfung einer Mission (vorher `/new`):
+
+```text
+Darf die KX-4 mit 5,8 kg, 12 km Strecke, 80 m Höhe, Wind 14 m/s, 14 °C und 100 % Akku fliegen? Nutze den kestrel-Server.
+```
+
+Aufgezeichnete Antworten (Mistral Small 4, 11.12.2026, gekürzt; Wortlaut variiert):
+
+```text
+Unter 0 °C Außentemperatur muss der Akku der KX-4 vor dem Start auf mindestens 15 °C vorgewärmt werden, z. B. in einer beheizten Akkutasche.
+Quelle: KX-4 Betriebshandbuch (Version 2.0), Kapitel 5: Betrieb bei Kälte
+
+Die KX-4 darf nicht mit den angegebenen Parametern fliegen:
+- Windgeschwindigkeit 14 m/s überschreitet die maximale zulässige Windgeschwindigkeit von 12 m/s.
+```
+
+Nach Klick auf die Zeile mit den Werkzeugen stehen dort `kestrel_search_docs` und `kestrel_check_limits`: Die Antworten kommen aus dem eigenen RAG und den eigenen Grenzwerten.
 
 ### Checkpoint
 
@@ -386,7 +419,17 @@ _Quelle: eigene Aufnahme, Kestrel-Projekt, 10.12.2026 (MCP Inspector 2.13.0, Bef
 
 ### Erweiterung
 
-Teste den Server in der Weboberfläche des Inspectors: `npx -y @modelcontextprotocol/inspector@2.13.0 python kestrel_mcp.py` starten, die im Terminal angezeigte Adresse mit Zugangsschlüssel (Token im Sinne eines Passworts) öffnen (Port 6274; in einer Browser-IDE über die Port-Weiterleitung der IDE öffnen, Bereich „Ports“), **Connect** klicken, Reiter **Tools** öffnen, `check_limits` wählen und mit Wind 14 ausführen.
+**Agent `missions-planer`:** Er darf nur die drei Werkzeuge des eigenen Servers benutzen, keine Dateien und keine Shell. Kopiere ihn und starte zwei Anfragen:
+
+```bash
+cp -r ../examples/m03-skills-agents/.opencode .
+opencode run --standalone --agent missions-planer "5,8 kg, 12 km Strecke, 80 m Höhe, Wind 8 m/s, minus 5 °C, 100 % Akku. Darf die KX-4 fliegen?"
+opencode run --standalone --agent missions-planer "5,8 kg, 8 km Strecke, 80 m Höhe, Wind 6 m/s, 14 °C. Darf die KX-4 fliegen?"
+```
+
+Ergebnis (11.12.2026, gekürzt): Bei der ersten Anfrage sind alle Grenzwerte eingehalten, die Reichweite von 10,7 km reicht aber nicht für 12 km, also „Empfehlung: nicht fliegen". Bei der zweiten fehlt der Ladestand; der Agent fragt nach, statt 100 % anzunehmen. Den Vergleich von Reichweite und Strecke macht der Server (`reichweite_reicht`), nicht das Modell: In der ersten Fassung empfahl der Agent in zwei von vier Läufen einen Flug, für den die Reichweite nicht reicht.
+
+**Weboberfläche:** Teste den Server in der Weboberfläche des Inspectors: `npx -y @modelcontextprotocol/inspector@2.13.0 python kestrel_mcp.py` starten, die im Terminal angezeigte Adresse mit Zugangsschlüssel (Token im Sinne eines Passworts) öffnen (Port 6274; in einer Browser-IDE über die Port-Weiterleitung der IDE öffnen, Bereich „Ports“), **Connect** klicken, Reiter **Tools** öffnen, `check_limits` wählen und mit Wind 14 ausführen.
 
 <img src="https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/8ac6f19d8ba53dde4860021ab9e7f3e1187f120f/docs/images/inspector/web-tools.png" alt="MCP Inspector v2 im Browser: Reiter Tools mit Werkzeugliste, Formular mit Eingabefeldern und Button Execute Tool" width="720" />
 
@@ -395,7 +438,7 @@ _Quelle: Model Context Protocol, Repository modelcontextprotocol (https://github
 ### Fallback
 
 - Ohne Node.js oder Netz für `npx`: `cp ../examples/m07-tools-mcp/kestrel_mcp.py .` und die Ausgaben oben als Referenz nutzen; die Werkzeuge lassen sich wie in Lab 7.1 direkt über `tools.py` aufrufen.
-- Ohne Cloud-Zugang: Aufgabe 5 lesen, Ergebnis siehe Lösung; Aufgaben 1–4 laufen ohne Key. Ein lokales Modell ist dafür kein Ersatz: Mit `opencode run --standalone --auto -m ollama/granite4:micro "…"` und derselben Rechenfrage rief Granite 4 Micro in zwei Läufen das Werkzeug nicht auf, sondern rechnete selbst und nannte eine Flugzeit von „ungefähr 18 Sekunden" (Referenzrechner Apple Silicon, opencode 2.5.1, 10.12.2026; richtig sind 20,0 min). Das zeigt dieselbe Grenze wie Lab 3.1: Werkzeuge zuverlässig aufzurufen, braucht ein größeres Modell.
+- Ohne Cloud-Zugang: Aufgabe 5 lesen, Ergebnis siehe Lösung; Aufgaben 1–4 laufen ohne Key. Ein lokales Modell ist dafür kein Ersatz: Mit `opencode run --standalone --auto -m ollama/granite4:micro "…"` und einer Rechenfrage zur Flugzeit rief Granite 4 Micro in zwei Läufen das Werkzeug nicht auf, sondern rechnete selbst und nannte eine Flugzeit von „ungefähr 18 Sekunden" (Referenzrechner Apple Silicon, opencode 2.5.1, 10.12.2026; richtig sind 20,0 min). Das zeigt dieselbe Grenze wie Lab 3.1: Werkzeuge zuverlässig aufzurufen, braucht ein größeres Modell.
 
 ## Lösung
 
@@ -453,6 +496,7 @@ Vollständige Datei: [`examples/m07-tools-mcp/kestrel_mcp.py`](../project/exampl
     "servers": {
       "kestrel": {
         "type": "local",
+        "protocol": "2026-07-28",
         "command": ["../.venv/bin/python", "kestrel_mcp.py"],
         "cwd": ".",
         "codemode": false
@@ -484,7 +528,7 @@ _Quelle: opencode-Doku „MCP servers" (https://opencode.ai/docs/mcp-servers/), 
 <summary>Lösung Aufgabe 5</summary>
 
 - Doku-Frage: Aufruf `kestrel_search_docs`, Treffer aus `kx4-handbuch v2.0`, Abschnitt „5 Betrieb bei Kälte"; Antwort: Akku vor dem Start auf mindestens 15 °C vorwärmen.
-- Rechenfrage: Aufruf `kestrel_simulate_range` (je nach Modell vorher `kestrel_check_limits`); Antwort mit 20,0 min und 14,4 km.
+- Prüfung der Mission: Aufruf `kestrel_check_limits`; Antwort: nicht erlaubt, 14 m/s liegt über 12 m/s. Geprüft hat der Code im Server, nicht das Modell.
 - Fragt opencode vor dem Aufruf nach Erlaubnis, fehlt die Regel `kestrel_*` in `permissions`.
 
 </details>
@@ -543,5 +587,5 @@ _Quellen: MCP-Spezifikation 2026-07-28 (https://modelcontextprotocol.io/specific
 | `@mcp.tool()` | Funktion als Werkzeug anbieten; Docstring = Beschreibung, Typangaben = Schema |
 | `raise ToolError("…")` | Aufruf abweisen, Client erhält `"isError": true` |
 | `mcp.run()` | Server über stdio starten |
-| `"mcp": {"servers": {"kestrel": {"type": "local", "command": ["../.venv/bin/python", "kestrel_mcp.py"], "cwd": ".", "codemode": false}}},` | MCP-Server in `opencode.json` eintragen (direkt nach der ersten Zeile `{`) |
+| `"mcp": {"servers": {"kestrel": {"type": "local", "protocol": "2026-07-28", "command": ["../.venv/bin/python", "kestrel_mcp.py"], "cwd": ".", "codemode": false}}},` | MCP-Server in `opencode.json` eintragen (direkt nach der ersten Zeile `{`) |
 | `{ "action": "kestrel_*", "resource": "*", "effect": "allow" }` | Werkzeuge des Servers in opencode erlauben |

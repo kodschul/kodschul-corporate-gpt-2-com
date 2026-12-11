@@ -27,7 +27,7 @@
 | **Vorkenntnisse** | Python-Grundlagen (Funktionen, Module, Skript starten); kein KI-Vorwissen |
 | **Werkzeuge** | Python 3.12, Ollama (lokale Modelle), OpenRouter (Cloud-Modelle), opencode (Coding-Agent), Chroma (Vektor-Datenbank für die Suche), MLflow (Protokoll der Versuche), FastAPI (Web-Service), MCP-SDK (eigene Werkzeug-Server) |
 | **Szenario** | Kestrel Engineering, fiktiver Hersteller der zivilen Vermessungsdrohne KX-4; Assistent KestrelGPT und eine Missions-Toolchain |
-| **Material** | 9 Module mit 23 Labs, ein durchgängiges Python-Projekt mit Startdateien und fertigen Ständen |
+| **Material** | 9 Module mit 26 Labs, ein durchgängiges Python-Projekt mit Startdateien und fertigen Ständen |
 
 ## Start
 
@@ -48,24 +48,28 @@ cd playground
 | 1 [LLMs unter der Haube](m01-llm-basics/l01-first-call.md) | erster API-Aufruf, Tokens, Embeddings, Transformer, Reasoning | `hello_llm.py` lokal und in der Cloud, Attention-Heatmap |
 | 2 [Modelle, Daten und Sicherheit](m02-models-security/l01-model-landscape.md) | Modellvergleich, Prompt Injection, Datenklassen, EU AI Act | Messtabelle, abgesicherter Assistent, Router mit Tests |
 | 3 [Agentic Coding mit opencode](m03-agentic-coding/l01-opencode-setup.md) | Rechte, `AGENTS.md`, Skill, Reviewer, TDD | Energierechnung testgetrieben gebaut |
-| 4 [RAG in Python](m04-rag/l01-indexing.md) | Indexierung, Retrieval mit Quellen, gutes KI-Produkt | KestrelGPT antwortet mit Quellen, besteht Produkt-Tests |
 
 ## Tag 2
 
 | Modul | Kernthemen | Ergebnis |
 | --- | --- | --- |
-| 5 [Plausibilität und Regressionstests](m05-reliability/l01-check-layers.md) | Prüfschichten, Grenzen im Code, LLM als Prüfer, Golden Set | Missions-Pipeline fängt 8 Fehlerfälle, Regressions-Suite |
-| 6 [MLOps für LLM-Systeme](m06-llmops/l01-tracking.md) | Experiment-Tracking, Release und Rollback, Monitoring und Drift | MLflow-Vergleich, Service mit Gate, Drift-Alarm |
-| 7 [Tools und MCP](m07-tools-mcp/l01-tool-calling.md) | Tool Calling, eigener MCP-Server | Agent mit drei Werkzeugen, `kestrel_mcp.py` in opencode |
+| 3 [Agentic Coding: Skill, Spec, Team](m03-agentic-coding/l03-own-skill.md) | eigener Skill, Mini-Spec, Agenten-Team | Missions-Check, gebaut und geprüft von drei Agenten |
+| 4 [RAG in Python](m04-rag/l01-indexing.md) | Indexierung, Retrieval mit Quellen; optional [dieselbe Pipeline mit LangChain](m04-rag/anhang-langchain.md) | KestrelGPT antwortet mit Quellen |
+| 7 [Tools und MCP](m07-tools-mcp/l01-tool-calling.md) | Tool Calling, eigener MCP-Server | das eigene RAG als Werkzeug in opencode |
+| 6 [Experiment-Tracking](m06-llmops/l01-tracking.md) | Golden Set, Kennzahlen in MLflow | zwei Modelle im Vergleich |
 | 8 [Optimieren mit Fine-Tuning](m08-optimization/l01-fine-tuning.md) | Prompt vs. RAG vs. LoRA | Variantenvergleich mit Messwerten |
 | 9 [Architektur und Roadmap](m09-roadmap/l01-target-architecture.md) | Zielarchitektur, Pilot und Rollen | Architektur-Karte, Pilot-Steckbrief |
 
+- **Alle Prompts und Befehle für Tag 2 zum Kopieren:** [`project/starters/PROMPTS.md`](project/starters/PROMPTS.md).
+- **Zum Nachlesen und Weiterüben:** [Gutes KI-Produkt](m04-rag/l03-design-principles.md), [Plausibilität und Regressionstests](m05-reliability/l01-check-layers.md) (Modul 5), [Release](m06-llmops/l02-release.md) und [Monitoring](m06-llmops/l03-monitoring.md).
 - Jedes Lab ist eine Seite: Leitfragen, Theorie, Übung und Lösung zum Aufklappen.
 - Die letzte Lab-Datei jedes Moduls endet mit dem Spickzettel des Moduls.
 - Alle Labs mit Dauer: [Kursüberblick](m00-overview/overview.md#module-und-labs).
 
 ## Hilfe
 
+- **Beim Missions-Check aufholen** (Lab 3.3–3.5): fertige Stände und der Weg dorthin in [`project/examples/m03-missions-check/`](project/examples/m03-missions-check/README.md).
+- **Skills und Agenten für das Simulationstool:** Berechnung prüfen, Servicemitteilung bewerten, Dokument prüfen, Mission planen, mit Prompts und Ergebnissen in [`project/examples/m03-skills-agents/`](project/examples/m03-skills-agents/README.md).
 - **Projektstand wiederherstellen:** im Ordner `playground/` den fertigen Stand des Vormoduls kopieren, ab Modul 5 danach den Suchindex neu bauen:
 
   ```bash

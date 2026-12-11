@@ -151,7 +151,9 @@ Die Übung baut den Index der Kestrel-Doku mit `ingest.py`.
 
 ### Vorbereitung
 
-Im Terminal aus dem Vor-Lab weiterarbeiten (Ordner `playground/`, venv aktiv). In einem neuen Terminal zuerst:
+Befehle und Prompts zum Kopieren: [`project/starters/PROMPTS.md`](../project/starters/PROMPTS.md).
+
+Gearbeitet wird wieder im Ordner `playground/`. opencode aus Lab 3.5 mit `Strg+C` beenden. Im Terminal:
 
 ```bash
 cd ~/project              # Projektordner; auf dem eigenen Rechner: Ordner project/ der Kursunterlagen
@@ -159,9 +161,10 @@ source .venv/bin/activate
 cd playground
 ```
 
-Wiedereinstieg, nur wenn Modul 3 fehlt:
+Gemeinsamen Stand herstellen; die erste Zeile sichert vorher die eigenen Dateien:
 
 ```bash
+cp -r ../playground ../playground-tag1
 cp -r ../examples/m03-agentic-coding/. .
 ```
 
@@ -225,7 +228,15 @@ Vergleiche den Wert mit Abschnitt 3.1 in `../docs/kx4-handbuch-v2.md` und prüfe
 
 #### Aufgabe 2: An Überschriften zerlegen
 
-Ersetze in `ingest.py` in der Funktion `chunk` die Zeile mit `TODO(Aufgabe 2)` so, dass `sections` den Text vor jeder Überschrift `##` oder `###` trennt; der passende reguläre Ausdruck (Suchmuster für Text, Python-Modul `re`) steht im Kommentar daneben. Die Lücke darf auch opencode schließen: „Schließe TODO(Aufgabe 2) in ingest.py." Starte danach den Index neu:
+Ersetze in `ingest.py` in der Funktion `chunk` die Zeile mit `TODO(Aufgabe 2)` so, dass `sections` den Text vor jeder Überschrift `##` oder `###` trennt; der passende reguläre Ausdruck (Suchmuster für Text, Python-Modul `re`) steht im Kommentar daneben.
+
+Mit opencode (im Ordner `playground/` gestartet, vorher `/new`):
+
+```text
+Schließe in ingest.py nur die Lücke TODO(Aufgabe 2): Trenne den Text vor jeder Überschrift ## oder ###, wie im Kommentar beschrieben. Ändere sonst nichts.
+```
+
+Starte danach den Index neu:
 
 ```bash
 python ingest.py

@@ -1,0 +1,4 @@
+# Grenzwerte der Vermessungsdrohne KX-4 (Quelle: docs/kx4-grenzwerte.md, Betriebshandbuch 2.0)
+wind_max_ms: 12            # höchste erlaubte Windgeschwindigkeit in m/s
+startmasse_min_kg: 3.8     # leichteste erlaubte Startmasse in kg
+startmasse_max_kg: 6.5     # schwerste erlaubte Startmasse in kg

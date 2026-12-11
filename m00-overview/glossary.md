@@ -6,6 +6,7 @@
 
 | Begriff | Bedeutung | Lab |
 | --- | --- | --- |
+| Agenten-Team | Hauptagent und mehrere Subagenten mit eigener Rolle und eigenen Rechten, z. B. Tester, Entwickler, Prüfer | [3.5](../m03-agentic-coding/l05-agent-team.md) |
 | Aktive Parameter | Parameter, die für ein Token tatsächlich rechnen; bei MoE ein Bruchteil der gesamten | [2.1](../m02-models-security/l01-model-landscape.md) |
 | Allowlist | Liste des Erlaubten; alles andere wird entfernt oder blockiert | [2.2](../m02-models-security/l02-prompt-injection.md) |
 | Anbieter, Betreiber | Anbieter entwickelt ein KI-System und bringt es in Verkehr; Betreiber setzt es in eigener Verantwortung ein | [2.3](../m02-models-security/l03-data-routing.md) |
@@ -42,6 +43,7 @@
 | Golden Set | feste Liste von Eingaben mit erwartetem Ergebnis und Quelle, von Fachleuten festgelegt | [5.4](../m05-reliability/l04-regression.md) |
 | GPU, VRAM | Grafikprozessor und sein Speicher; für schnelle Antworten muss das Modell in den VRAM passen | [2.1](../m02-models-security/l01-model-landscape.md) |
 | Halluzination | flüssige, plausible, aber falsche Aussage eines Modells | [1.3](../m01-llm-basics/l03-transformer.md) |
+| Harness | Programm um das Sprachmodell herum, das Werkzeuge, Rechte und Ablauf vorgibt, z. B. opencode | [3.5](../m03-agentic-coding/l05-agent-team.md) |
 | Host | Das KI-Programm, das Server einbindet und das Modell fragt, z. B. opencode (Lab 3.1) oder Open WebUI | [7.2](../m07-tools-mcp/l02-mcp-server.md) |
 | Hugging Face | Plattform, auf der Modelle und Tokenizer zum Herunterladen liegen (wie ein App-Store für Modelle) | [1.2](../m01-llm-basics/l02-tokens-embeddings.md) |
 | hybride Suche | Embedding-Suche und klassische Stichwortsuche zusammen; findet auch exakte Kennungen wie `KX4-0123` | [4.2](../m04-rag/l02-retrieval.md) |
@@ -52,6 +54,7 @@
 | Kontextfenster | höchste Zahl an Tokens, die ein Modell auf einmal sieht: Systemprompt, Verlauf, Dokumente und Antwort zusammen | [1.2](../m01-llm-basics/l02-tokens-embeddings.md) |
 | Kosinus-Ähnlichkeit | Maß dafür, wie ähnlich zwei Vektoren in ihrer Richtung sind: 1 = gleiche Richtung, 0 = rechtwinklig (nichts gemeinsam) | [1.2](../m01-llm-basics/l02-tokens-embeddings.md) |
 | KV-Cache | Kontextspeicher: Zwischenergebnisse der Self-Attention (Lab 1.3) für jedes Token im Kontext; wächst mit der Kontextlänge | [2.1](../m02-models-security/l01-model-landscape.md) |
+| LangChain | Open-Source-Framework für Anwendungen mit Sprachmodellen: fertige Bausteine für Einbetten, Suchen, Prompt-Vorlagen und Modellaufrufe, mit `\|` zu einer Kette verbunden; im Kurs nur als Variante der RAG-Pipeline | [Anhang 4.2](../m04-rag/anhang-langchain.md) |
 | Latenz | Zeit von der Anfrage bis zur fertigen Antwort | [2.1](../m02-models-security/l01-model-landscape.md) |
 | Lizenz Apache 2.0 | freie Open-Source-Lizenz: Nutzung, Änderung und Weitergabe auch kommerziell, mit Lizenz- und Copyright-Hinweis | [2.1](../m02-models-security/l01-model-landscape.md) |
 | LLM als Prüfer (LLM-as-a-Judge) | Ein Sprachmodell bekommt Eingabe und Ergebnis eines anderen Schritts und urteilt nach festen Kriterien, ob das Ergebnis stimmt (wie ein zweiter Prüfer im Vier-Augen-Prinzip) | [5.3](../m05-reliability/l03-llm-judge.md) |
@@ -61,6 +64,7 @@
 | MCP (Model Context Protocol) | offener Standard, über den KI-Programme Werkzeuge aus eigenständigen Servern nutzen; wie USB-C für Werkzeuge | [7.2](../m07-tools-mcp/l02-mcp-server.md) |
 | Mensch in der Schleife | ein Mensch prüft oder gibt frei, bevor eine Entscheidung wirkt (englisch human in the loop) | [4.3](../m04-rag/l03-design-principles.md) |
 | Metadatenfilter | Bedingung auf die Metadaten, die Chroma vor dem Ranking anwendet, z. B. nur `latest: True` | [4.2](../m04-rag/l02-retrieval.md) |
+| Mini-Spec | eine Seite, die vor dem Bauen festlegt: Ziel, Eingaben, Regeln, Beispiele, was nicht dazugehört, wann es fertig ist | [3.3](../m03-agentic-coding/l03-own-skill.md) |
 | minimale Rechte | ein System bekommt nur die Rechte, die seine Aufgabe braucht (Least Privilege) | [2.2](../m02-models-security/l02-prompt-injection.md) |
 | Missions-Toolchain | Kette von Schritten, die aus einer Missionsanfrage in Alltagssprache einen Missionsbericht macht (Datei `pipeline.py`) | [5.1](../m05-reliability/l01-check-layers.md) |
 | Mixture of Experts (MoE) | jede Schicht hat viele Teil-Netze (Experten); ein kleiner Verteiler (Router) wählt je Token nur wenige aus | [2.1](../m02-models-security/l01-model-landscape.md) |
@@ -79,6 +83,7 @@
 | p95 | 95. Perzentil: 95 % der Anfragen sind schneller als dieser Wert; zeigt die langsamen Ausreißer besser als der Durchschnitt | [6.3](../m06-llmops/l03-monitoring.md) |
 | Parameter | die gelernten Zahlen (Gewichte) im Modell; „3B" heißt 3 Milliarden Parameter | [1.1](../m01-llm-basics/l01-first-call.md) |
 | Plausibilität | passt ein Wert zu anderen Werten und bekannten Zusammenhängen, z. B. Wind unter 75 % der Reisegeschwindigkeit | [5.1](../m05-reliability/l01-check-layers.md) |
+| Plausibilitätsregel | prüft, ob Werte zusammenpassen, auch wenn jeder einzelne erlaubt ist | [3.5](../m03-agentic-coding/l05-agent-team.md) |
 | Prompt | gesamter Text, den das Modell als Eingabe bekommt | [1.1](../m01-llm-basics/l01-first-call.md) |
 | Prompt Injection | Angriff, bei dem Text in einer Eingabe das Modell zu anderen als den vorgesehenen Handlungen bringt | [2.2](../m02-models-security/l02-prompt-injection.md) |
 | Prüfschicht | Eine Kontrolle zwischen zwei Schritten, die fehlerhafte Daten aufhält; mehrere Schichten hintereinander fangen mehr als eine allein | [5.1](../m05-reliability/l01-check-layers.md) |

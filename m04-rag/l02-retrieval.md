@@ -85,7 +85,7 @@ Der zweite Filter begrenzt die Datenklasse: `data_class_max="vertraulich"` läss
 `answer()` setzt die Treffer in eine feste Vorlage. Systemprompt `SYSTEM` in `ask.py`:
 
 ```text
-Du bist KestrelGPT. Beantworte die Frage nur mit den nummerierten Quellen und nenne die Quelle als [n]. Steht die Antwort nicht in den Quellen, antworte genau: Steht nicht in der Doku.
+Du bist KestrelGPT. Beantworte die Frage nur mit den nummerierten Quellen, antworte in ganzen Sätzen und setze die Quelle als [n] ans Satzende. Steht die Antwort nicht in den Quellen, antworte genau: Steht nicht in der Doku.
 ```
 
 Nutzerteil für die Startmasse-Frage (echte Treffer mit Versionsfilter, ab [2] gekürzt):
@@ -159,6 +159,8 @@ Die Übung baut `ask.py` fertig: Router und Versionsfilter.
 
 ### Vorbereitung
 
+Befehle und Prompts zum Kopieren: [`project/starters/PROMPTS.md`](../project/starters/PROMPTS.md).
+
 Im Terminal aus dem Vor-Lab weiterarbeiten (Ordner `playground/`, venv aktiv). In einem neuen Terminal zuerst:
 
 ```bash
@@ -194,7 +196,7 @@ Quellen (cloud, 1.3 s):
 [4] kx4-produktblatt v2.0 – Auf einen Blick
 ```
 
-Die Antwort stützt sich auf [1], das veraltete Handbuch 1.0.
+Quelle [1] ist das veraltete Handbuch 1.0. Im aufgezeichneten Lauf übernimmt das Modell dessen Wert 7,0 kg; manche Modelle nennen trotzdem 6,5 kg. Der Fehler bleibt: Eine ungültige Version steht an erster Stelle, und die richtige Antwort ist Glück.
 
 ### Aufgaben
 
@@ -242,7 +244,15 @@ Lies den Endpunkt in der Zeile „Quellen (…)" und vergleiche ihn mit der Rege
 
 #### Aufgabe 3: Router einbauen
 
-Ersetze in `ask.py` in `answer()` den Kommentar `TODO(Aufgabe 3)` durch zwei Zeilen: Ergibt `route(strictest)` den Wert `"local"`, setze `endpoint = "local"`. Stelle die Frage aus Aufgabe 2 erneut.
+Ersetze in `ask.py` in `answer()` den Kommentar `TODO(Aufgabe 3)` durch zwei Zeilen: Ergibt `route(strictest)` den Wert `"local"`, setze `endpoint = "local"`.
+
+Mit opencode (im Ordner `playground/` gestartet, vorher `/new`):
+
+```text
+Schließe in ask.py nur die Lücke TODO(Aufgabe 3) in der Funktion answer(), wie im Kommentar beschrieben. Ändere sonst nichts.
+```
+
+Stelle die Frage aus Aufgabe 2 erneut.
 
 Erwartete Ausgabe (Beispiel, lokal mit `granite4:micro`, Antworttext und Dauer variieren):
 
@@ -258,7 +268,15 @@ Quellen (local, 12.19 s):
 
 #### Aufgabe 4: Versionsfilter einbauen
 
-Ersetze in `search()` die zwei Kommentarzeilen ab `# TODO(Aufgabe 4)` durch Code: Ist `version == "latest"`, kombiniere den bestehenden Filter mit `{"latest": True}`. Stelle die Startmasse-Frage mit und ohne Filter:
+Ersetze in `search()` die zwei Kommentarzeilen ab `# TODO(Aufgabe 4)` durch Code: Ist `version == "latest"`, kombiniere den bestehenden Filter mit `{"latest": True}`.
+
+Mit opencode (im Ordner `playground/` gestartet, vorher `/new`):
+
+```text
+Schließe in ask.py nur die Lücke TODO(Aufgabe 4) in der Funktion search(), wie im Kommentar beschrieben. Ändere sonst nichts.
+```
+
+Stelle die Startmasse-Frage mit und ohne Filter:
 
 ```bash
 python ask.py "Wie hoch ist die maximale Startmasse der KX-4?"
@@ -304,6 +322,8 @@ Quellen (cloud, 1.43 s):
    ```
 
    Erwartete Ausgabe (Beispiel, variiert je Modell): eine Liste von Befunden mit Datei und Zeile oder „Keine Befunde"; `ask.py` bleibt unverändert, weil der Reviewer nichts ändern darf.
+
+3. Baue dieselbe Pipeline mit dem Framework LangChain nach: [Anhang zu Lab 4.2: RAG-Pipeline mit LangChain](anhang-langchain.md) (ca. 10 Minuten, gleicher Index, gleiche Quellen).
 
 ### Fallback
 

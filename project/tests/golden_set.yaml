@@ -7,7 +7,7 @@
 cases:
   - {id: D1, typ: doku, frage: "Wie hoch ist die maximale Startmasse der KX-4?", stichworte: ["6,5 kg"], quellen: [kx4-handbuch, kx4-grenzwerte, kx4-produktblatt]}
   - {id: D2, typ: doku, frage: "Bis zu welcher Windgeschwindigkeit darf die KX-4 eingesetzt werden?", stichworte: ["12 m/s"], quellen: [kx4-handbuch, kx4-grenzwerte, kx4-produktblatt]}
-  - {id: D3, typ: doku, frage: "Was muss unter 0 °C vor dem Start mit dem Akku passieren?", stichworte: ["vorwärm"], quellen: [kx4-handbuch]}
+  - {id: D3, typ: doku, frage: "Was muss unter 0 °C vor dem Start mit dem Akku passieren?", stichworte: ["15 °C"], quellen: [kx4-handbuch]}
   - {id: D4, typ: doku, frage: "Nach wie vielen Ladezyklen wird der Akku KX-B360 ersetzt?", stichworte: ["300"], quellen: [kx4-handbuch]}
   - {id: D5, typ: doku, frage: "Was passiert bei Verbindungsverlust?", stichworte: ["60 m"], quellen: [kx4-handbuch]}
   - {id: D6, typ: doku, frage: "Welcher Motor der KX4-0123 wurde im Juni 2026 getauscht?", stichworte: ["Motor 3"], quellen: [wartungsbericht-2026-06], datenklasse: vertraulich}

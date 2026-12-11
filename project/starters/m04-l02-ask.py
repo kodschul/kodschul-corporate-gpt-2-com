@@ -12,7 +12,7 @@ import chromadb
 from kestrel.llm import chat, embed
 from router import route
 
-SYSTEM = ("Du bist KestrelGPT. Beantworte die Frage nur mit den nummerierten Quellen und nenne die Quelle als [n]. "
+SYSTEM = ("Du bist KestrelGPT. Beantworte die Frage nur mit den nummerierten Quellen, antworte in ganzen Sätzen und setze die Quelle als [n] ans Satzende. "
           "Steht die Antwort nicht in den Quellen, antworte genau: Steht nicht in der Doku.")
 CLASSES = ["oeffentlich", "intern", "vertraulich"]  # von offen nach streng
 

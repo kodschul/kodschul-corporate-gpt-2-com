@@ -274,7 +274,7 @@ python -c "from tools import FUNCTIONS; print(FUNCTIONS['simulate_range'](takeof
 Erwartete Ausgabe:
 
 ```text
-{'power_w': 862.9, 'flight_time_min': 20.0, 'range_km': 14.4}
+{'power_w': 862.9, 'flight_time_min': 20.0, 'range_km': 14.4, 'reichweite_reicht': True, 'kaelteregeln_gelten': False}
 ```
 
 #### Aufgabe 4: Unzulässige Werte an das Werkzeug geben
@@ -288,7 +288,7 @@ python -c "from tools import FUNCTIONS; print(FUNCTIONS['simulate_range'](takeof
 Erwartete Ausgabe:
 
 ```text
-{'power_w': 1345.6, 'flight_time_min': 12.8, 'range_km': 9.2}
+{'power_w': 1345.6, 'flight_time_min': 12.8, 'range_km': 9.2, 'reichweite_reicht': False, 'kaelteregeln_gelten': False}
 ```
 
 ### Checkpoint
@@ -377,7 +377,7 @@ Ausgabe: wie unter Aufgabe 2 angegeben; vollständige Datei in [`examples/m07-to
 <details>
 <summary>Lösung Aufgabe 3</summary>
 
-`{'power_w': 862.9, 'flight_time_min': 20.0, 'range_km': 14.4}`: genau die Zahlen in der Agenten-Antwort zu N1 (im aufgezeichneten Beispiel „Flugzeit 20.0 min, Reichweite 14.4 km"). Das Modell hat sie nicht berechnet, sondern aus dem Ergebnis der Nachricht mit Rolle `tool` übernommen.
+`flight_time_min` 20.0 und `range_km` 14.4: genau die Zahlen in der Agenten-Antwort zu N1 (im aufgezeichneten Beispiel „Flugzeit 20.0 min, Reichweite 14.4 km"). Das Modell hat sie nicht berechnet, sondern aus dem Ergebnis der Nachricht mit Rolle `tool` übernommen.
 
 </details>
 
