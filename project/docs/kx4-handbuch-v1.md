@@ -16,14 +16,14 @@ Die KX-4 ist ein elektrisch angetriebener Quadrocopter für Vermessung und Inspe
 
 ## 2 Technische Daten
 
-| Merkmal | Wert |
-| --- | --- |
-| Bauart | Quadrocopter, 4 Rotoren mit 18 Zoll Durchmesser |
-| Leermasse inklusive Akku | 3,8 kg |
-| Maximale Startmasse | 7,0 kg |
-| Akku | KX-B360, Lithium-Ionen 6S, 360 Wh Nennenergie |
-| Reisegeschwindigkeit | 6 bis 16 m/s, Standard 12 m/s |
-| Firmware | 3.4 |
+| Merkmal                  | Wert                                            |
+| ------------------------ | ----------------------------------------------- |
+| Bauart                   | Quadrocopter, 4 Rotoren mit 18 Zoll Durchmesser |
+| Leermasse inklusive Akku | 3,8 kg                                          |
+| Maximale Startmasse      | 7,0 kg                                          |
+| Akku                     | KX-B360, Lithium-Ionen 6S, 360 Wh Nennenergie   |
+| Reisegeschwindigkeit     | 6 bis 16 m/s, Standard 12 m/s                   |
+| Firmware                 | 3.4                                             |
 
 ## 3 Grenzwerte
 
@@ -57,8 +57,8 @@ Die Flughöhe liegt zwischen 10 m und 120 m über Grund. Eine einzelne Mission i
 
 ## 5 Wartung
 
-| Bauteil | Intervall | Maßnahme |
-| --- | --- | --- |
-| Propeller | alle 50 Flugstunden | tauschen |
-| Motorlager | alle 200 Flugstunden | prüfen |
-| Akku KX-B360 | nach 300 Ladezyklen | ersetzen |
+| Bauteil      | Intervall            | Maßnahme |
+| ------------ | -------------------- | -------- |
+| Propeller    | alle 50 Flugstunden  | tauschen |
+| Motorlager   | alle 200 Flugstunden | prüfen   |
+| Akku KX-B360 | nach 300 Ladezyklen  | ersetzen |
